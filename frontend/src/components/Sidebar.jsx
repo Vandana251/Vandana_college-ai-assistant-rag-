@@ -78,9 +78,9 @@ export default function Sidebar({
             </div>
             <div>
               <h1 className="text-sm font-bold tracking-tight text-main">
-                ScholarRAG AI
+                College AI Assistant
               </h1>
-              <p className="text-[11px] text-sub">College Knowledge Engine</p>
+              <p className="text-[11px] text-sub">RAG Knowledge Engine</p>
             </div>
           </div>
           <button

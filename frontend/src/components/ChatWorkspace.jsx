@@ -130,7 +130,7 @@ export default function ChatWorkspace({
     if (messages.length === 0) return;
     const md = messages
       .map((m) => {
-        const header = m.role === 'user' ? '### Student Question' : '### ScholarRAG Answer';
+        const header = m.role === 'user' ? '### Student Question' : '### College AI Assistant Answer';
         const sourcesText =
           m.sources && m.sources.length > 0
             ? `\n\n**Sources:** ${m.sources

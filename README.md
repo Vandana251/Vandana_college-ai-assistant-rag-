@@ -1,4 +1,4 @@
-# ScholarRAG — College AI Knowledge Assistant
+# College AI Assistant (RAG)
 
 A full-stack **Retrieval-Augmented Generation (RAG)** web application that turns college PDFs (syllabi, handbooks, circulars, and study materials) into an interactive, citation-backed Q&A dashboard.
 
