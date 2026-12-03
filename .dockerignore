@@ -1,0 +1,11 @@
+.git
+.gitignore
+backend/.venv
+backend/.env
+backend/__pycache__
+backend/**/__pycache__
+backend/data/uploads/*
+backend/data/vector_store/*
+frontend/node_modules
+frontend/dist
+frontend/.vite

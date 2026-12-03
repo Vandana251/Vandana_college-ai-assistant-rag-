@@ -1,3 +1,13 @@
+---
+title: College AI Assistant
+emoji: 🎓
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # College AI Assistant (RAG)
 
 A full-stack **Retrieval-Augmented Generation (RAG)** web application that turns college PDFs (syllabi, handbooks, circulars, and study materials) into an interactive, citation-backed Q&A dashboard.

@@ -19,12 +19,6 @@ def get_active_model() -> str:
     load_dotenv(override=True)
     return (os.getenv("GROQ_MODEL") or DEFAULT_GROQ_MODEL).strip()
 
-if not GROQ_API_KEY:
-    raise RuntimeError(
-        "GROQ_API_KEY not set in environment. "
-        "Create a .env file and load it."
-    )
-
 
 class Message(BaseModel):
     role: str = Field(
