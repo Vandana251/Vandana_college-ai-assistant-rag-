@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+env*/
+
+# FastAPI
+*.db
+*.sqlite3
+
+# Uploads & vector store
+backend/data/uploads/
+backend/data/vector_store/
+
+# Node modules
+frontend/node_modules/
+
+# Build artifacts
+frontend/dist/
+frontend/.vite/
+
+# IDE files
+.idea/
+.vscode/
