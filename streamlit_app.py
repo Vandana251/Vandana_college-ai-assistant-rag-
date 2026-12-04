@@ -92,69 +92,192 @@ def get_groq_config() -> tuple[str, str]:
 
 
 # ---------------------------------------------------------------------------
-# Custom Styling
+# Custom Styling — Vibrant Aurora AI Theme
 # ---------------------------------------------------------------------------
 st.markdown(
     """
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
     html, body, [class*="css"] {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     .stApp {
+        background-color: #070b14;
         background-image:
-            radial-gradient(at 15% 8%, rgba(99, 102, 241, 0.14) 0px, transparent 48%),
-            radial-gradient(at 88% 12%, rgba(6, 182, 212, 0.10) 0px, transparent 42%);
+            radial-gradient(at 10% 5%, rgba(99, 102, 241, 0.24) 0px, transparent 45%),
+            radial-gradient(at 88% 8%, rgba(6, 182, 212, 0.20) 0px, transparent 42%),
+            radial-gradient(at 52% 45%, rgba(168, 85, 247, 0.12) 0px, transparent 50%),
+            radial-gradient(at 82% 88%, rgba(16, 185, 129, 0.14) 0px, transparent 45%);
+    }
+
+    section[data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #0b1120 0%, #0d1528 55%, #09101d 100%);
+        border-right: 1px solid rgba(129, 140, 248, 0.18);
     }
 
     .block-container {
-        padding-top: 1.4rem;
-        padding-bottom: 2rem;
+        padding-top: 2.8rem;
+        padding-bottom: 2.2rem;
         max-width: 1460px;
     }
 
-    .kpi-card {
-        background: #0d1424;
-        border: 1px solid rgba(148, 163, 184, 0.16);
-        border-radius: 14px;
-        padding: 14px 16px;
-        transition: border-color 0.2s ease;
+    /* Hero Banner */
+    .hero-banner {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.20) 0%, rgba(168, 85, 247, 0.16) 48%, rgba(6, 182, 212, 0.20) 100%);
+        border: 1px solid rgba(129, 140, 248, 0.32);
+        border-radius: 18px;
+        padding: 16px 22px;
+        margin-bottom: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 12px 32px -12px rgba(99, 102, 241, 0.32);
     }
+    .hero-title {
+        font-size: 22px;
+        font-weight: 800;
+        margin: 0;
+        background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 45%, #67e8f9 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.02em;
+    }
+    .hero-sub {
+        font-size: 12.5px;
+        color: #cbd5e1;
+        margin: 3px 0 0 0;
+    }
+    .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+    }
+    .tag-pill {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(15, 23, 42, 0.55);
+        color: #e2e8f0;
+    }
+
+    /* Color-Coded KPI Cards */
+    .kpi-card {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(160deg, rgba(17, 25, 45, 0.94), rgba(11, 17, 32, 0.94));
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 16px;
+        padding: 15px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .kpi-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+    }
+    .kpi-indigo::before { background: linear-gradient(90deg, #6366f1, #a855f7); }
+    .kpi-cyan::before   { background: linear-gradient(90deg, #06b6d4, #38bdf8); }
+    .kpi-emerald::before{ background: linear-gradient(90deg, #10b981, #2dd4bf); }
+    .kpi-amber::before  { background: linear-gradient(90deg, #f59e0b, #f43f5e); }
+
     .kpi-card:hover {
-        border-color: rgba(99, 102, 241, 0.45);
+        transform: translateY(-2px);
+        border-color: rgba(129, 140, 248, 0.45);
+        box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.55);
     }
     .kpi-label {
         font-size: 11px;
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: #64748b;
+        color: #94a3b8;
         margin: 0;
     }
     .kpi-value {
-        font-size: 20px;
-        font-weight: 700;
-        color: #f1f5f9;
+        font-size: 22px;
+        font-weight: 800;
+        color: #f8fafc;
         margin: 4px 0 2px 0;
         font-variant-numeric: tabular-nums;
     }
     .kpi-sub {
-        font-size: 12px;
+        font-size: 11.5px;
         color: #94a3b8;
         margin: 0;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
-
-    .evidence-card {
-        background: #111a2e;
-        border: 1px solid rgba(148, 163, 184, 0.16);
+    .kpi-icon {
+        width: 42px;
+        height: 42px;
         border-radius: 12px;
-        padding: 13px 14px;
-        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+    .icon-indigo { background: rgba(99, 102, 241, 0.18); border: 1px solid rgba(129, 140, 248, 0.38); }
+    .icon-cyan   { background: rgba(6, 182, 212, 0.18); border: 1px solid rgba(34, 211, 238, 0.38); }
+    .icon-emerald{ background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.38); }
+    .icon-amber  { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.38); }
+
+    /* Tabs Styling */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        background: rgba(13, 20, 36, 0.85);
+        padding: 6px;
+        border-radius: 14px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .stTabs [data-baseweb="tab"] {
+        border-radius: 10px;
+        padding: 8px 16px;
+        font-weight: 600;
+        color: #94a3b8;
+    }
+    .stTabs [aria-selected="true"] {
+        background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 55%, #06b6d4 100%) !important;
+        color: #ffffff !important;
+    }
+
+    /* Sidebar & Action Buttons */
+    div.stButton > button {
+        border-radius: 10px;
+        border: 1px solid rgba(129, 140, 248, 0.28);
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
+        color: #e2e8f0;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+    div.stButton > button:hover {
+        border-color: #38bdf8;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(6, 182, 212, 0.22));
+        color: #ffffff;
+    }
+
+    /* Evidence & Explorer Cards */
+    .evidence-card {
+        background: linear-gradient(160deg, rgba(19, 28, 49, 0.95), rgba(13, 20, 36, 0.95));
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 14px;
+        padding: 13px 15px;
+        margin-bottom: 11px;
     }
     .evidence-header {
         display: flex;
@@ -166,16 +289,17 @@ st.markdown(
     .page-badge {
         font-family: 'JetBrains Mono', monospace;
         font-size: 11px;
-        font-weight: 600;
-        padding: 2px 8px;
-        border-radius: 6px;
-        background: rgba(99, 102, 241, 0.18);
-        color: #a5b4fc;
-        border: 1px solid rgba(99, 102, 241, 0.35);
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 7px;
+        background: linear-gradient(90deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.24));
+        color: #c7d2fe;
+        border: 1px solid rgba(129, 140, 248, 0.45);
     }
     .source-name {
         font-size: 11px;
-        color: #94a3b8;
+        color: #7dd3fc;
+        font-weight: 500;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -190,7 +314,7 @@ st.markdown(
     }
     .score-track {
         width: 100%;
-        height: 6px;
+        height: 7px;
         background: rgba(148, 163, 184, 0.15);
         border-radius: 999px;
         overflow: hidden;
@@ -202,29 +326,44 @@ st.markdown(
     }
     .chunk-body {
         font-size: 12.5px;
-        line-height: 1.55;
-        color: #cbd5e1;
+        line-height: 1.58;
+        color: #e2e8f0;
         white-space: pre-wrap;
         word-break: break-word;
     }
     mark.kw-hit {
-        background: rgba(99, 102, 241, 0.32);
-        color: #e0e7ff;
-        padding: 0 3px;
+        background: linear-gradient(90deg, rgba(99, 102, 241, 0.45), rgba(6, 182, 212, 0.40));
+        color: #ffffff;
+        padding: 1px 4px;
         border-radius: 4px;
+        font-weight: 600;
+    }
+
+    .welcome-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 22px;
+        text-align: left;
+    }
+    .welcome-mini {
+        background: rgba(15, 23, 42, 0.72);
+        border-radius: 12px;
+        padding: 12px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
     }
 
     .pipeline-card {
-        background: #0d1424;
-        border: 1px solid rgba(148, 163, 184, 0.16);
-        border-radius: 12px;
-        padding: 14px;
+        background: linear-gradient(165deg, rgba(19, 28, 49, 0.96), rgba(11, 17, 32, 0.96));
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 14px;
+        padding: 15px;
         height: 100%;
     }
     .stage-tag {
         font-family: 'JetBrains Mono', monospace;
         font-size: 10px;
-        color: #818cf8;
+        font-weight: 700;
         letter-spacing: 0.06em;
     }
     .status-pill {
@@ -233,15 +372,15 @@ st.markdown(
         gap: 6px;
         font-size: 11px;
         font-weight: 600;
-        padding: 4px 10px;
+        padding: 4px 11px;
         border-radius: 999px;
-        border: 1px solid rgba(16, 185, 129, 0.35);
-        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(45, 212, 191, 0.15));
         color: #34d399;
     }
     .status-pill.warn {
-        border-color: rgba(244, 63, 94, 0.35);
-        background: rgba(244, 63, 94, 0.12);
+        border-color: rgba(244, 63, 94, 0.45);
+        background: rgba(244, 63, 94, 0.15);
         color: #fda4af;
     }
 </style>
@@ -564,8 +703,31 @@ with st.sidebar:
 
 
 # ---------------------------------------------------------------------------
-# Top KPI Telemetry Bar
+# Hero Header + Color-Coded KPI Telemetry Bar
 # ---------------------------------------------------------------------------
+status_badge_html = (
+    '<span class="status-pill">● Groq LPU Ready</span>'
+    if groq_key
+    else '<span class="status-pill warn">● GROQ_API_KEY Missing</span>'
+)
+
+st.markdown(
+    f"""
+    <div class="hero-banner">
+        <div>
+            <h1 class="hero-title">🎓 College AI Assistant — RAG Knowledge Engine</h1>
+            <p class="hero-sub">Upload college PDFs &amp; query with semantic FAISS search, Groq inference, and verifiable page-level citations.</p>
+        </div>
+        <div class="hero-badges">
+            <span class="tag-pill" style="border-color:rgba(129,140,248,0.45); color:#c7d2fe;">⚡ FAISS Cosine Search</span>
+            <span class="tag-pill" style="border-color:rgba(34,211,238,0.45); color:#67e8f9;">🧠 MiniLM 384-d</span>
+            {status_badge_html}
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 total_docs = len(st.session_state.documents)
 total_pages = sum(d["pages"] for d in st.session_state.documents)
 total_bytes = sum(d["size_bytes"] for d in st.session_state.documents)
@@ -586,37 +748,49 @@ telemetry_sub = (
 k1, k2, k3, k4 = st.columns(4)
 with k1:
     st.markdown(
-        f"""<div class="kpi-card">
-            <p class="kpi-label">Indexed Documents</p>
-            <p class="kpi-value">{total_docs}</p>
-            <p class="kpi-sub">{total_pages} pages • {format_bytes(total_bytes)}</p>
+        f"""<div class="kpi-card kpi-indigo">
+            <div style="min-width:0;">
+                <p class="kpi-label" style="color:#a5b4fc;">Indexed Documents</p>
+                <p class="kpi-value">{total_docs}</p>
+                <p class="kpi-sub">{total_pages} pages • {format_bytes(total_bytes)}</p>
+            </div>
+            <div class="kpi-icon icon-indigo">📄</div>
         </div>""",
         unsafe_allow_html=True,
     )
 with k2:
     st.markdown(
-        f"""<div class="kpi-card">
-            <p class="kpi-label">FAISS Vector Chunks</p>
-            <p class="kpi-value">{total_chunks}</p>
-            <p class="kpi-sub">{vector_dim}-dim • {EMBEDDING_MODEL}</p>
+        f"""<div class="kpi-card kpi-cyan">
+            <div style="min-width:0;">
+                <p class="kpi-label" style="color:#67e8f9;">FAISS Vector Chunks</p>
+                <p class="kpi-value">{total_chunks}</p>
+                <p class="kpi-sub">{vector_dim}-dim • {EMBEDDING_MODEL}</p>
+            </div>
+            <div class="kpi-icon icon-cyan">🧬</div>
         </div>""",
         unsafe_allow_html=True,
     )
 with k3:
     st.markdown(
-        f"""<div class="kpi-card">
-            <p class="kpi-label">Active LLM Engine</p>
-            <p class="kpi-value">{html.escape(model_display)}</p>
-            <p class="kpi-sub">Groq LPU Inference • Grounded RAG</p>
+        f"""<div class="kpi-card kpi-emerald">
+            <div style="min-width:0;">
+                <p class="kpi-label" style="color:#6ee7b7;">Active LLM Engine</p>
+                <p class="kpi-value">{html.escape(model_display)}</p>
+                <p class="kpi-sub">Groq LPU Inference • Grounded RAG</p>
+            </div>
+            <div class="kpi-icon icon-emerald">🤖</div>
         </div>""",
         unsafe_allow_html=True,
     )
 with k4:
     st.markdown(
-        f"""<div class="kpi-card">
-            <p class="kpi-label">Retrieval Telemetry</p>
-            <p class="kpi-value">{telemetry_val}</p>
-            <p class="kpi-sub">{telemetry_sub}</p>
+        f"""<div class="kpi-card kpi-amber">
+            <div style="min-width:0;">
+                <p class="kpi-label" style="color:#fcd34d;">Retrieval Telemetry</p>
+                <p class="kpi-value">{telemetry_val}</p>
+                <p class="kpi-sub">{telemetry_sub}</p>
+            </div>
+            <div class="kpi-icon icon-amber">⚡</div>
         </div>""",
         unsafe_allow_html=True,
     )
@@ -713,14 +887,28 @@ with tab_chat:
             if not st.session_state.messages:
                 st.markdown(
                     """
-                    <div style="text-align:center; padding: 64px 20px;">
-                        <div style="font-size:36px; margin-bottom:10px;">🎓</div>
-                        <h3 style="margin:0; color:#f1f5f9;">Ask Your College Knowledge Base</h3>
-                        <p style="color:#94a3b8; font-size:13.5px; max-width:460px; margin:10px auto 0;">
+                    <div style="text-align:center; padding: 34px 18px;">
+                        <div style="width:56px;height:56px;margin:0 auto 12px;border-radius:16px;background:linear-gradient(135deg,rgba(99,102,241,0.3),rgba(6,182,212,0.3));border:1px solid rgba(129,140,248,0.45);display:flex;align-items:center;justify-content:center;font-size:28px;">🎓</div>
+                        <h3 style="margin:0; background:linear-gradient(90deg,#f8fafc,#a5b4fc,#67e8f9); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:800;">Ask Your College Knowledge Base</h3>
+                        <p style="color:#cbd5e1; font-size:13px; max-width:480px; margin:10px auto 0; line-height:1.5;">
                             Upload college PDFs in the sidebar (or click <b>Load Sample College Handbook</b>)
                             and ask questions to get grounded answers with <code>[Page X]</code> citations
                             and FAISS cosine similarity scores.
                         </p>
+                        <div class="welcome-grid">
+                            <div class="welcome-mini" style="border-top:2px solid #06b6d4;">
+                                <div style="font-size:12px;font-weight:700;color:#67e8f9;">⚡ Semantic Search</div>
+                                <div style="font-size:11px;color:#94a3b8;margin-top:4px;">384-d MiniLM vectors + FAISS cosine ranking</div>
+                            </div>
+                            <div class="welcome-mini" style="border-top:2px solid #10b981;">
+                                <div style="font-size:12px;font-weight:700;color:#6ee7b7;">🛡️ Zero Hallucination</div>
+                                <div style="font-size:11px;color:#94a3b8;margin-top:4px;">Strictly grounded in your uploaded PDF context</div>
+                            </div>
+                            <div class="welcome-mini" style="border-top:2px solid #a855f7;">
+                                <div style="font-size:12px;font-weight:700;color:#d8b4fe;">📖 Live Citations</div>
+                                <div style="font-size:11px;color:#94a3b8;margin-top:4px;">Inspect exact chunks &amp; match % side-by-side</div>
+                            </div>
+                        </div>
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -771,25 +959,31 @@ with tab_chat:
                 for rank, src in enumerate(sources, start=1):
                     score = float(src.get("score", 0.0))
                     pct = max(0, min(100, round(score * 100)))
-                    bar_color = (
-                        "#10b981" if pct >= 65 else "#6366f1" if pct >= 45 else "#f59e0b"
-                    )
+                    if pct >= 65:
+                        bar_color = "#10b981"
+                        bar_grad = "linear-gradient(90deg, #10b981, #2dd4bf)"
+                    elif pct >= 45:
+                        bar_color = "#818cf8"
+                        bar_grad = "linear-gradient(90deg, #6366f1, #a855f7)"
+                    else:
+                        bar_color = "#fbbf24"
+                        bar_grad = "linear-gradient(90deg, #f59e0b, #f43f5e)"
                     highlighted = highlight_keywords_html(
                         src.get("text", ""), st.session_state.active_query
                     )
                     st.markdown(
                         f"""
-                        <div class="evidence-card">
+                        <div class="evidence-card" style="border-left: 3px solid {bar_color};">
                             <div class="evidence-header">
                                 <span class="page-badge">Page {src.get('page')}</span>
                                 <span class="source-name">{html.escape(src.get('source', 'PDF'))}</span>
                             </div>
                             <div class="score-row">
                                 <span>Rank #{rank} Relevance</span>
-                                <span style="color:{bar_color}; font-weight:600;">{pct}% ({score:.3f})</span>
+                                <span style="color:{bar_color}; font-weight:700;">{pct}% ({score:.3f})</span>
                             </div>
                             <div class="score-track">
-                                <div class="score-fill" style="width:{max(8, pct)}%; background:{bar_color};"></div>
+                                <div class="score-fill" style="width:{max(8, pct)}%; background:{bar_grad};"></div>
                             </div>
                             <div class="chunk-body">{highlighted}</div>
                         </div>
@@ -837,22 +1031,22 @@ with tab_vectors:
 with tab_pipeline:
     st.markdown("#### 5-Stage RAG Architecture & Telemetry")
     stages = [
-        ("STAGE 01", "PDF Ingestion", "PyMuPDF (fitz)", "Extracts text page-by-page while preserving page indices for citation attribution."),
-        ("STAGE 02", "Sliding Chunking", f"{CHUNK_SIZE} chars / {CHUNK_OVERLAP} overlap", "Overlapping windows prevent context breaks across paragraphs."),
-        ("STAGE 03", "Dense Embeddings", EMBEDDING_MODEL, f"Generates {vector_dim}-d L2-normalized semantic vectors."),
-        ("STAGE 04", "FAISS Vector Index", "IndexFlatIP (Cosine)", f"Fast in-memory similarity search ({total_chunks} vectors indexed)."),
-        ("STAGE 05", "Grounded LLM", groq_model, "Groq LPU inference answers strictly from retrieved chunks with [Page X] proof."),
+        ("STAGE 01", "📄 PDF Ingestion", "PyMuPDF (fitz)", "Extracts text page-by-page while preserving page indices for citation attribution.", "#6366f1", "#a5b4fc"),
+        ("STAGE 02", "✂️ Sliding Chunking", f"{CHUNK_SIZE} chars / {CHUNK_OVERLAP} overlap", "Overlapping windows prevent context breaks across paragraphs.", "#06b6d4", "#67e8f9"),
+        ("STAGE 03", "🧬 Dense Embeddings", EMBEDDING_MODEL, f"Generates {vector_dim}-d L2-normalized semantic vectors.", "#a855f7", "#d8b4fe"),
+        ("STAGE 04", "⚡ FAISS Index", "IndexFlatIP (Cosine)", f"Fast in-memory similarity search ({total_chunks} vectors indexed).", "#f59e0b", "#fcd34d"),
+        ("STAGE 05", "🤖 Grounded LLM", groq_model, "Groq LPU inference answers strictly from retrieved chunks with [Page X] proof.", "#10b981", "#6ee7b7"),
     ]
     p_cols = st.columns(5)
-    for col, (tag, title, tool, desc) in zip(p_cols, stages):
+    for col, (tag, title, tool, desc, border_c, text_c) in zip(p_cols, stages):
         with col:
             st.markdown(
                 f"""
-                <div class="pipeline-card">
-                    <div class="stage-tag">{tag}</div>
-                    <h4 style="margin:6px 0 4px 0; color:#f1f5f9; font-size:14px;">{title}</h4>
-                    <p style="font-family:JetBrains Mono,monospace; font-size:11px; color:#38bdf8; margin:0 0 8px 0;">{html.escape(tool)}</p>
-                    <p style="font-size:12px; color:#94a3b8; margin:0; line-height:1.45;">{desc}</p>
+                <div class="pipeline-card" style="border-top: 3px solid {border_c};">
+                    <div class="stage-tag" style="color:{text_c};">{tag}</div>
+                    <h4 style="margin:6px 0 4px 0; color:#f8fafc; font-size:14px;">{title}</h4>
+                    <p style="font-family:JetBrains Mono,monospace; font-size:11px; color:{text_c}; margin:0 0 8px 0;">{html.escape(tool)}</p>
+                    <p style="font-size:12px; color:#cbd5e1; margin:0; line-height:1.45;">{desc}</p>
                 </div>
                 """,
                 unsafe_allow_html=True,
