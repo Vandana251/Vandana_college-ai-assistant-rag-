@@ -27,3 +27,6 @@ frontend/.vite/
 # IDE files
 .idea/
 .vscode/
+
+# Streamlit secrets
+.streamlit/secrets.toml
